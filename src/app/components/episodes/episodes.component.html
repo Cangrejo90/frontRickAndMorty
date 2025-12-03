@@ -1,0 +1,32 @@
+<div class="table-container">
+  <h2>Episodios de Rick y Morty</h2>
+  <p class="info-text">Mostrando {{ episodes().results.length }} de {{ episodes().info.count }} Episodios en total.</p>
+  
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Fecha de emisión</th>
+                <th>Episodio</th>
+                <th>URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!--se Hizo de esta forma para diferencia del otro componente y que se visualice de diferente forma-->
+            @for (episode of episodes().results; track episode.id) {
+                <tr>
+                    <td>{{ episode.id }}</td>
+                    <td class="font-semibold">{{ episode.name }}</td>
+                    <td>{{ episode.air_date }}</td>
+                    <td>{{ episode.episode }}</td>
+                    <td>{{ episode.url }}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="btn-pagination-container">
+    <button type="button" id="btnPrev" [disabled]="disabledBtnPrev()" (click)="updatePage((prevPage()))">Prev</button>
+    <button type="button" id="btnNext" [disabled]="disabledBtnNext()" (click)="updatePage(nextPage())">Next</button>
+  </div>
+</div>

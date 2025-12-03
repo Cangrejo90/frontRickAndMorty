@@ -1,1 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
+.table-container {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+h2 {
+  color: #00bcd4; /* Un color cyan para el título */
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.info-text {
+  text-align: center;
+  margin-bottom: 20px;
+  font-style: italic;
+  color: #555;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+thead th {
+  background-color: #00bcd4;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+.character-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* Imágenes circulares */
+  object-fit: cover;
+  display: block;
+  margin: auto;
+  border: 2px solid #00bcd4;
+}
+
+/* Estilos condicionales para el estado (Status) */
+.status-alive {
+  color: #4CAF50; /* Verde */
+  font-weight: bold;
+}
+
+.status-dead {
+  color: #f44336; /* Rojo */
+  font-weight: bold;
+}
+
+.status-unknown {
+  color: #ff9800; /* Naranja */
+  font-style: italic;
+}
+
+.btn-pagination-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
