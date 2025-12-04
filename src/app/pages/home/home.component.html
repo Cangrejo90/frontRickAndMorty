@@ -1,0 +1,28 @@
+<app-characters
+  [characters]="characters()" 
+  [disabledBtnPrev]="disabledBtnPrev()" 
+  [disabledBtnNext]="disabledBtnNext()"
+  [prevPage]="prevPage()"
+  [nextPage]="nextPage()"
+  [loading]="loadingCharacters()"
+  (updatePageOut)="getInitialCharacters($event)"
+  (filtersApplied)="filtersAppliedCharacters($event)"
+></app-characters>
+
+<app-locations
+  [locations]="locations()" 
+  [disabledBtnPrev]="disabledBtnPrevLocation()" 
+  [disabledBtnNext]="disabledBtnNextLocation()"
+  [prevPage]="prevPageLocation()"
+  [nextPage]="nextPageLocation()"
+  (updatePageOut)="getInitialLocations($event)"
+></app-locations>
+
+<app-episodes
+  [episodes]="episodes()" 
+  [disabledBtnPrev]="disabledBtnPrevLocation()" 
+  [disabledBtnNext]="disabledBtnNextLocation()"
+  [prevPage]="prevPageLocation()"
+  [nextPage]="nextPageLocation()"
+  (updatePageOut)="getInitialLocations($event)"
+></app-episodes>

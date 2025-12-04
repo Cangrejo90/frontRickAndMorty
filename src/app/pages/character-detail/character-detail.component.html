@@ -1,0 +1,41 @@
+<div class="card-detail">
+    <div>
+        <button (click)="back()">Regresar</button>
+        <h2>Personaje: {{ character.name }}</h2>
+    </div>
+
+    <div class="image-container">
+        @if (character.image) {
+            <img [src]="character.image" [alt]="character.name" width="250">
+        }
+    </div>
+
+    <div class="info-section">
+        <h3>Información General</h3>
+        <p><strong>ID:</strong> {{ character.id }}</p>
+        <p><strong>Estado:</strong> {{ character.status }}</p>
+        <p><strong>Especie:</strong> {{ character.species }}</p>
+        <p><strong>Género:</strong> {{ character.gender }}</p>
+        <p><strong>Creado el:</strong> {{ character.created }}</p>
+        @if (character.type) {
+            <p><strong>Tipo:</strong> {{ character.type }}</p>
+        }
+    </div>
+
+    <div class="location-section">
+        <h3>Ubicación</h3>
+        <p><strong>Origen:</strong> {{ character.origin.name }}</p>
+        <p><strong>Última Ubicación:</strong> {{ character.location.name }}</p>
+    </div>
+
+    @if(character.episode.length > 0){
+        <div class="episode-section">
+            <h3>Episodios</h3>
+            <ul>
+                @for (episodeUrl of character.episode; track episodeUrl) {
+                    <li>{{ episodeUrl }}</li>
+                }
+            </ul>
+        </div>
+    }
+</div>

@@ -2,6 +2,69 @@
   <h2>Personajes de Rick y Morty</h2>
   <p class="info-text">Mostrando {{ characters().results.length }} de {{ characters().info.count }} personajes en total.</p>
   
+  <form [formGroup]="filterForm" (ngSubmit)="sendFilters()">
+      <div class="content-filter">
+        <div>
+          <label for="name">Nombre</label>
+          <input 
+            id="name"
+            type="text" 
+            formControlName="name"
+          >
+        </div>
+
+        <div>
+          <label for="species" >Especie</label>
+          <input 
+            id="species"
+            type="text" 
+            formControlName="species"
+          >
+        </div>
+
+        <div>
+          <label for="status">Estado</label>
+          <select 
+            id="status"
+            formControlName="status"
+          >
+            <option value="">-- Todos --</option>
+            <option value="Alive">Vivo</option>
+            <option value="Dead">Muerto</option>
+            <option value="unknown">Desconocido</option>
+          </select>
+        </div>
+        
+        <div>
+          <label for="gender">Género</label>
+          <select 
+            id="gender"
+            formControlName="gender"
+          >
+            <option value="">-- Todos --</option>
+            <option value="Female">Femenino</option>
+            <option value="Male">Masculino</option>
+            <option value="Genderless">Sin género</option>
+            <option value="unknown">Desconocido</option>
+          </select>
+        </div>
+      </div>
+      
+      <div>
+        <button 
+          type="button" 
+          (click)="resetFilters()"
+        >
+          Limpiar
+        </button>
+        <button 
+          type="submit"
+        >
+          Aplicar Filtros
+        </button>
+      </div>
+    </form>
+
   <table>
     <thead>
       <tr>
@@ -12,27 +75,36 @@
         <th>Estado</th>
         <th>Género</th>
         <th>Origen</th>
+        <th>Acciones</th>
       </tr>
     </thead>
-    <tbody>
-      <tr *ngFor="let character of characters().results">
-        <td>{{ character.id }}</td>
-        <td>
-          <img [src]="character.image" [alt]="character.name" class="character-image">
-        </td>
-        <td>{{ character.name }}</td>
-        <td>{{ character.species }}</td>
-        <td>
-          <span [class.status-alive]="character.status === 'Alive'" 
-                [class.status-dead]="character.status === 'Dead'"
-                [class.status-unknown]="character.status === 'unknown'">
-            {{ character.status }}
-          </span>
-        </td>
-        <td>{{ character.gender }}</td>
-        <td>{{ character.origin.name }}</td>
-      </tr>
-    </tbody>
+    @if (loading()) {
+      <tbody>
+        <tr *ngFor="let character of characters().results">
+          <td>{{ character.id }}</td>
+          <td>
+            <img [src]="character.image" [alt]="character.name" class="character-image">
+          </td>
+          <td>{{ character.name }}</td>
+          <td>{{ character.species }}</td>
+          <td>
+            <span [class.status-alive]="character.status === 'Alive'" 
+                  [class.status-dead]="character.status === 'Dead'"
+                  [class.status-unknown]="character.status === 'unknown'">
+              {{ character.status }}
+            </span>
+          </td>
+          <td>{{ character.gender }}</td>
+          <td>{{ character.origin.name }}</td>
+          <td>
+            <button (click)="getDetailCharacter(character.id)">Ver</button>
+          </td>
+        </tr>
+      </tbody>
+    }@else {
+      <h4>Cargando...</h4>
+    }
+    
   </table>
   <div class="btn-pagination-container">
     <button type="button" id="btnPrev" [disabled]="disabledBtnPrev()" (click)="updatePage((prevPage()))">Prev</button>

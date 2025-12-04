@@ -1,0 +1,29 @@
+/* character-detail.component.css */
+
+.card-detail {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.image-container img {
+    border-radius: 50%; /* Hace la imagen redonda */
+}
+
+h2, h3 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.info-section, .location-section, .episode-section {
+    margin-bottom: 15px;
+}
